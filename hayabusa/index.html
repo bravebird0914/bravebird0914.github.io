@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/hayabusa.css?v=20261116-8" />
+  <link rel="stylesheet" href="css/hayabusa.css?v=20261227-2" />
 </head>
 <body>
   <div class="sky" aria-hidden="true">
@@ -39,6 +39,7 @@
     </a>
     <nav class="site-nav" aria-label="ページ内メニュー">
       <a href="#about">About</a>
+      <a href="#sample">Sample</a>
       <a href="#matches">Matches</a>
       <a href="#info">Info</a>
       <a href="#research">Research</a>
@@ -66,6 +67,26 @@
     <section id="about" class="block">
       <h2 class="block-title"><span>About</span></h2>
       <p class="block-lead">hayabusa は、早押しクイズで LLM システムの速さと賢さを競う大会です。<br>参加者が改造した LLM システム同士、そして LLM システムと人間が、同じ問題で一斉にボタンを狙います。</p>
+    </section>
+
+    <section id="sample" class="block">
+      <h2 class="block-title"><span>Sample</span></h2>
+      <div class="sample" id="sample-player">
+        <div class="sample-stage">
+          <video id="sample-video" src="sample_mov/q1.mp4" muted playsinline autoplay preload="auto"></video>
+          <div class="sample-bar">
+            <button type="button" class="sample-sound" id="sample-sound" aria-pressed="false">音を出す</button>
+          </div>
+        </div>
+        <div class="sample-picks" role="group" aria-label="問題を選ぶ">
+          <button type="button" class="sample-pick is-on" data-index="0" aria-pressed="true">第1問</button>
+          <button type="button" class="sample-pick" data-index="1" aria-pressed="false">第2問</button>
+          <button type="button" class="sample-pick" data-index="2" aria-pressed="false">第3問</button>
+          <button type="button" class="sample-pick" data-index="3" aria-pressed="false">第4問</button>
+          <button type="button" class="sample-pick" data-index="4" aria-pressed="false">第5問</button>
+          <button type="button" class="sample-pick" data-index="5" aria-pressed="false">第6問</button>
+        </div>
+      </div>
     </section>
 
     <section id="matches" class="block">
@@ -157,6 +178,6 @@
     </symbol>
   </svg>
 
-  <script src="js/hayabusa.js?v=20261120-1" defer></script>
+  <script src="js/hayabusa.js?v=20261227-2" defer></script>
 </body>
 </html>
