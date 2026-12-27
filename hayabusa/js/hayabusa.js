@@ -24,49 +24,6 @@
       streaks.appendChild(streak);
     }
   }
-
-  var textEl = document.getElementById('buzzer-text');
-  var answerEl = document.getElementById('buzzer-answer');
-  var lamp = document.getElementById('buzzer-lamp');
-  if (!textEl || !answerEl || !lamp) return;
-
-  var question = 'この鳥は時速300キロで急降下する、日本最速の猛禽で、その名は';
-  var answer = 'ハヤブサ';
-  var pressAt = 12;
-
-  function wait(ms) {
-    return new Promise(function (resolve) { setTimeout(resolve, ms); });
-  }
-
-  async function playOnce() {
-    textEl.textContent = '';
-    answerEl.textContent = '';
-    lamp.classList.remove('is-on');
-
-    var limit = Math.min(pressAt, question.length);
-    for (var n = 0; n < limit; n += 1) {
-      textEl.textContent += question.charAt(n);
-      if (!reduceMotion) await wait(85);
-    }
-
-    lamp.classList.add('is-on');
-    answerEl.textContent = '押した！';
-    if (!reduceMotion) await wait(260);
-    answerEl.textContent = '押した！ ' + answer;
-  }
-
-  async function loop() {
-    if (reduceMotion) {
-      await playOnce();
-      return;
-    }
-    while (true) {
-      await playOnce();
-      await wait(2400);
-    }
-  }
-
-  loop();
 })();
 
 (function () {
