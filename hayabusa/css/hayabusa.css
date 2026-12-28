@@ -302,6 +302,10 @@ main,
   box-shadow: var(--shadow);
 }
 
+.sample-screen {
+  position: relative;
+}
+
 .sample-stage video {
   display: block;
   width: 100%;
@@ -309,7 +313,67 @@ main,
   aspect-ratio: 16 / 9;
   background: #0b1c2c;
   object-fit: contain;
+}
+
+.sample-toggle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+}
+
+.sample-toggle-mark {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background: rgba(8, 16, 24, 0.62);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: scale(0.86);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.sample-toggle-mark::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 1.35rem 0 0 1.7rem;
+  border-style: solid;
+  border-width: 0.85rem 0 0.85rem 1.4rem;
+  border-color: transparent transparent transparent #fff;
+}
+
+.sample.is-held .sample-toggle {
+  background: rgba(4, 12, 20, 0.28);
+}
+
+.sample.is-held .sample-toggle-mark,
+.sample.is-flash .sample-toggle-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sample.is-flash-pause .sample-toggle-mark::before {
+  width: 1.15rem;
+  height: 1.45rem;
+  margin: 1.48rem auto 0;
+  border: 0;
+  background:
+    linear-gradient(#fff, #fff) left / 0.38rem 100% no-repeat,
+    linear-gradient(#fff, #fff) right / 0.38rem 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample-toggle-mark {
+    transition: none;
+  }
 }
 
 .sample-bar {
@@ -684,8 +748,25 @@ main,
 [data-theme="night"] .paper,
 [data-theme="night"] .sample-stage,
 [data-theme="night"] .sample-sound,
-[data-theme="night"] .sample-pick {
+[data-theme="night"] .sample-pick,
+[data-theme="night"] .sample-toggle-mark {
   border-radius: 2px;
+}
+
+[data-theme="night"] .sample-toggle-mark {
+  background: rgba(7, 11, 9, 0.82);
+  box-shadow: none;
+  border: 1px solid rgba(61, 255, 154, 0.7);
+}
+
+[data-theme="night"] .sample-toggle-mark::before {
+  border-color: transparent transparent transparent #3dff9a;
+}
+
+[data-theme="night"] .sample.is-flash-pause .sample-toggle-mark::before {
+  background:
+    linear-gradient(#3dff9a, #3dff9a) left / 0.38rem 100% no-repeat,
+    linear-gradient(#3dff9a, #3dff9a) right / 0.38rem 100% no-repeat;
 }
 
 [data-theme="night"] .paper-links a,

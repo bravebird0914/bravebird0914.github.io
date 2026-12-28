@@ -29,8 +29,10 @@
 (function () {
   var video = document.getElementById('sample-video');
   var sound = document.getElementById('sample-sound');
+  var toggle = document.getElementById('sample-toggle');
+  var player = document.getElementById('sample-player');
   var picks = Array.prototype.slice.call(document.querySelectorAll('.sample-pick'));
-  if (!video || !sound || !picks.length) return;
+  if (!video || !sound || !toggle || !player || !picks.length) return;
 
   var clips = [
     'sample_mov/q1.mp4',
@@ -43,6 +45,8 @@
   var index = 0;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var held = reduceMotion;
+  var flashTimer = 0;
+  var reduceMotionFlash = reduceMotion;
 
   function paint() {
     picks.forEach(function (pick, i) {
@@ -52,7 +56,18 @@
     });
     sound.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
     sound.textContent = video.muted ? '音を出す' : '音を消す';
-    video.setAttribute('aria-label', held ? 'サンプル動画。タップで再生' : 'サンプル動画。タップで一時停止');
+    player.classList.toggle('is-held', held);
+    toggle.setAttribute('aria-label', held ? '再生' : '一時停止');
+  }
+
+  function flash(kind) {
+    if (reduceMotionFlash) return;
+    player.classList.remove('is-flash', 'is-flash-pause', 'is-flash-play');
+    player.classList.add('is-flash', kind === 'pause' ? 'is-flash-pause' : 'is-flash-play');
+    window.clearTimeout(flashTimer);
+    flashTimer = window.setTimeout(function () {
+      player.classList.remove('is-flash', 'is-flash-pause', 'is-flash-play');
+    }, 520);
   }
 
   function play() {
@@ -66,6 +81,7 @@
     if (held) video.pause();
     else play();
     paint();
+    flash(held ? 'pause' : 'play');
   }
 
   function show(next) {
@@ -82,12 +98,7 @@
     show(index + 1);
   });
 
-  video.addEventListener('click', toggleHold);
-  video.addEventListener('keydown', function (event) {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    toggleHold();
-  });
+  toggle.addEventListener('click', toggleHold);
 
   sound.addEventListener('click', function () {
     video.muted = !video.muted;
