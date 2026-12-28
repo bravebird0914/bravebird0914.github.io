@@ -309,6 +309,7 @@ main,
   aspect-ratio: 16 / 9;
   background: #0b1c2c;
   object-fit: contain;
+  cursor: pointer;
 }
 
 .sample-bar {

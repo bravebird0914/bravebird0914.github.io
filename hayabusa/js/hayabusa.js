@@ -42,7 +42,7 @@
   ];
   var index = 0;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wantPlay = !reduceMotion;
+  var held = reduceMotion;
 
   function paint() {
     picks.forEach(function (pick, i) {
@@ -52,18 +52,27 @@
     });
     sound.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
     sound.textContent = video.muted ? '音を出す' : '音を消す';
+    video.setAttribute('aria-label', held ? 'サンプル動画。タップで再生' : 'サンプル動画。タップで一時停止');
   }
 
   function play() {
-    if (!wantPlay || document.hidden) return;
+    if (held || document.hidden) return;
     var attempt = video.play();
     if (attempt && attempt.catch) attempt.catch(function () {});
+  }
+
+  function toggleHold() {
+    held = !held;
+    if (held) video.pause();
+    else play();
+    paint();
   }
 
   function show(next) {
     index = (next + clips.length) % clips.length;
     video.src = clips[index];
     video.muted = sound.getAttribute('aria-pressed') !== 'true';
+    held = false;
     paint();
     play();
   }
@@ -73,10 +82,16 @@
     show(index + 1);
   });
 
+  video.addEventListener('click', toggleHold);
+  video.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    toggleHold();
+  });
+
   sound.addEventListener('click', function () {
     video.muted = !video.muted;
     paint();
-    play();
   });
 
   picks.forEach(function (pick) {
